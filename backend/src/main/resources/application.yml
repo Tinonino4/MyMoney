@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: MyMoney Backend
+
+  # Soporte Loom / Virtual Threads (Nativo Múltiples Solicitudes -> Java 25)
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mymoney_db
+    username: mymoney_user
+    password: mymoney_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update # Cambiado temporalmente a update para reflejar los nuevos campos en desarrollo
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 50 # Performance al instertar muchos excels de golpe
+    show-sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus, otlp
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://localhost:4318/v1/traces
+    metrics:
+      export:
+        enabled: false
+  observations:
+    key-values:
+      application: mymoney-backend
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+  level:
+    com.mymoney: DEBUG
+    org.springframework.security: INFO
+    org.springframework.web: INFO
+    io.micrometer.tracing: DEBUG
+    org.hibernate.SQL: DEBUG
+
+app:
+  jwt:
+    # Secreto de al menos 32 chars (256 bits) para HS256
+    # En producción inyectar via variable de entorno APP_JWT_SECRET
+    secret: ${APP_JWT_SECRET:mymoney-dev-secret-key-change-in-production-please}
+    # 24h en milisegundos
+    expiration-ms: 86400000

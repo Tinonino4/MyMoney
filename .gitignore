@@ -1,0 +1,40 @@
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Build Artifacts
+**/target/
+**/dist/
+**/out/
+**/*.jar
+**/*.war
+
+# Dependency Directories
+**/node_modules/
+**/bower_components/
+
+# IDE and Editor Files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# OS Temporary Files
+.DS_Store
+Thumbs.db
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+
+# Local data / reports (optional but recommended to keep repo clean)
+informe_financiero.html
+**/historico/*.xls
+*.xls
+*.csv
